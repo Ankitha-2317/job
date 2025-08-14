@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dream Job Portal</title>
+
+<style>
+:root{
+  --lav:#eee9ff;      /* lavender */
+  --lav-2:#e1dbff;
+  --blue:#4a4aff;     /* primary blue */
+  --blue-2:#3a3acc;
+  --ink:#1a1a40;      /* dark text */
+  --card:#ffffff;
+  --ring:rgba(74,74,255,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--lav),var(--lav-2));
+}
+
+/* LOGIN */
+.centered-box{
+  max-width:380px;
+  margin:8vh auto;
+  background:var(--card);
+  padding:28px 22px;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.12), 0 2px 10px rgba(0,0,0,.06);
+  text-align:center;
+  border:1px solid #ddd;
+}
+h2{margin:0 0 14px}
+.input{
+  width:100%;
+  padding:12px 14px;
+  margin:8px 0 14px;
+  border:1px solid #cfcfff;
+  border-radius:10px;
+  outline:none;
+  background:#fafaff;
+}
+.input:focus{box-shadow:0 0 0 4px var(--ring); border-color:var(--blue)}
+.btn{
+  width:100%;
+  padding:12px 14px;
+  background:var(--blue);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn:hover{background:var(--blue-2)}
+.note{font-size:.9rem; opacity:.8}
+
+/* LAYOUT */
+#homePage{display:flex; min-height:100vh}
+.sidebar{
+  width:240px;
+  background:var(--blue);
+  color:#fff;
+  padding:20px 16px;
+  position:fixed;
+  inset:0 auto 0 0;
+}
+.brand{font-size:1.2rem; font-weight:700; margin:4px 8px 16px}
+.nav a{
+  display:block;
+  padding:10px 12px;
+  border-radius:10px;
+  color:#fff;
+  text-decoration:none;
+  margin:6px 4px;
+  background:transparent;
+}
+.nav a:hover, .nav a.active{background:rgba(255,255,255,.18)}
+
+.content{
+  margin-left:260px;
+  padding:24px;
+  width:100%;
+}
+.section{
+  background:var(--card);
+  border:1px solid #e8e8ff;
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 6px 20px rgba(0,0,0,.06);
+}
+
+/* FORMS */
+.section label{display:block; margin:14px 0 6px; font-weight:600}
+.section select, .section input{
+  width:100%;
+  max-width:520px;
+  padding:10px 12px;
+  border:1px solid #cfcfff;
+  border-radius:10px;
+  background:#fafaff;
+  outline:none;
+}
+.section select:focus, .section input:focus{
+  box-shadow:0 0 0 4px var(--ring); border-color:var(--blue)
+}
+.actions{margin-top:16px}
+.btn-sm{padding:10px 14px; width:auto}
+
+.result{
+  margin-top:14px;
+  padding:12px 14px;
+  border-radius:10px;
+  background:#f5f4ff;
+  border:1px dashed #bdbdff;
+}
+.success{border-color:#7cb342; background:#f1faea}
+.warning{border-color:#ffb300; background:#fff9e6}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .sidebar{position:static; width:100%}
+  .content{margin-left:0}
+  .nav{display:flex; gap:8px; flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="centered-box">
+  <h2>Login to Dream Job Portal</h2>
+  <input class="input" type="text" id="nameInput" placeholder="Enter your name" autocomplete="name">
+  <input class="input" type="email" id="emailInput" placeholder="Enter your email" autocomplete="email">
+  <button class="btn" type="button" onclick="login()">Login</button>
+  <p class="note">Pure front-end demo • No account created</p>
+</div>
+
+<!-- HOME PAGE -->
+<div id="homePage" style="display:none;">
+  <aside class="sidebar">
+    <div class="brand">💼 Dream Job Portal</div>
+    <nav class="nav">
+      <a href="#" id="tab-about" class="active" onclick="showSection('about', this)">About</a>
+      <a href="#" id="tab-search" onclick="showSection('search', this)">Search Jobs</a>
+      <a href="#" id="tab-apply" onclick="showSection('apply', this)">Apply for Jobs</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About Us</h2>
+      <p>Welcome to <strong>Dream Job Portal</strong> — a purely front-end website that helps you search for roles across cities and apply instantly. It demonstrates practical use of HTML, CSS, and JavaScript with a clean blue & lavender theme.</p>
+      <ul>
+        <li>Search jobs by location and position</li>
+        <li>Instant “Hooray!” availability message with expected salary</li>
+        <li>Apply and download your application as a <code>.txt</code> file</li>
+      </ul>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="search" class="section" style="display:none;">
+      <h2>Search for Jobs</h2>
+      <label for="locationSelect">Location</label>
+      <select id="locationSelect" aria-label="Select Location"></select>
+
+      <label for="positionSelect">Position</label>
+      <select id="positionSelect" aria-label="Select Position"></select>
+
+      <div class="actions">
+        <button class="btn btn-sm" type="button" onclick="searchJob()">Search</button>
+      </div>
+
+      <p id="searchResult" class="result" style="display:none;"></p>
+    </section>
+
+    <!-- APPLY -->
+    <section id="apply" class="section" style="display:none;">
+      <h2>Apply for a Job</h2>
+
+      <label for="applyName">Your Name</label>
+      <input id="applyName" type="text" placeholder="Jane Doe">
+
+      <label for="applyEmail">Your Email</label>
+      <input id="applyEmail" type="email" placeholder="jane@example.com">
+
+      <label for="applyPosition">Position</label>
+      <input id="applyPosition" type="text" placeholder="Software Engineer">
+
+      <label for="applyLocation">Location</label>
+      <input id="applyLocation" type="text" placeholder="Bangalore">
+
+      <label for="applyPhone">Phone Number</label>
+      <input id="applyPhone" type="tel" placeholder="+91 9XXXXXXXXX">
+
+      <div class="actions">
+        <button class="btn btn-sm" type="button" onclick="downloadApplication()">Submit & Download</button>
+      </div>
+      <p class="note">Your application will download as a <code>.txt</code> file.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ---- DATA ---- */
+const jobsData = {
+  "Bangalore": [
+    { position: "Software Engineer", salary: "₹8,00,000/year" },
+    { position: "Data Analyst",      salary: "₹6,50,000/year" },
+    { position: "UI Designer",       salary: "₹5,00,000/year" },
+    { position: "Product Manager",   salary: "₹9,00,000/year" },
+    { position: "QA Tester",         salary: "₹4,50,000/year" }
+  ],
+  "Delhi": [
+    { position: "Web Developer",     salary: "₹6,00,000/year" },
+    { position: "Backend Developer", salary: "₹7,20,000/year" },
+    { position: "SEO Specialist",    salary: "₹4,80,000/year" },
+    { position: "System Admin",      salary: "₹5,50,000/year" },
+    { position: "Content Writer",    salary: "₹3,60,000/year" }
+  ],
+  "Mumbai": [
+    { position: "Cloud Engineer",    salary: "₹8,50,000/year" },
+    { position: "Mobile App Dev",    salary: "₹7,50,000/year" },
+    { position: "Business Analyst",  salary: "₹6,40,000/year" },
+    { position: "Digital Marketer",  salary: "₹5,00,000/year" },
+    { position: "HR Executive",      salary: "₹4,20,000/year" }
+  ],
+  "Chennai": [
+    { position: "AI Engineer",       salary: "₹9,20,000/year" },
+    { position: "ML Engineer",       salary: "₹8,50,000/year" },
+    { position: "Support Engineer",  salary: "₹4,80,000/year" },
+    { position: "Network Engineer",  salary: "₹5,60,000/year" },
+    { position: "Technical Writer",  salary: "₹3,80,000/year" }
+  ],
+  "Hyderabad": [
+    { position: "Full Stack Dev",        salary: "₹8,00,000/year" },
+    { position: "DevOps Engineer",       salary: "₹7,80,000/year" },
+    { position: "Cybersecurity Analyst", salary: "₹6,90,000/year" },
+    { position: "Game Developer",        salary: "₹5,50,000/year" },
+    { position: "UI/UX Designer",        salary: "₹4,80,000/year" }
+  ]
+};
+
+/* ---- INIT ---- */
+window.addEventListener('DOMContentLoaded', () => {
+  const locationSelect = document.getElementById("locationSelect");
+  const positionSelect = document.getElementById("positionSelect");
+
+  // Populate locations
+  for (const city of Object.keys(jobsData)) {
+    const opt = document.createElement("option");
+    opt.value = city;
+    opt.textContent = city;
+    locationSelect.appendChild(opt);
+  }
+
+  // Populate positions for the first city initially
+  fillPositions(locationSelect.value);
+  locationSelect.addEventListener('change', () => fillPositions(locationSelect.value));
+
+  function fillPositions(city){
+    positionSelect.innerHTML = "";
+    jobsData[city].forEach(job => {
+      const opt = document.createElement("option");
+      opt.value = job.position;
+      opt.textContent = job.position;
+      positionSelect.appendChild(opt);
+    });
+  }
+});
+
+/* ---- AUTH ---- */
+function login(){
+  const name  = document.getElementById("nameInput").value.trim();
+  const email = document.getElementById("emailInput").value.trim();
+  if(!name || !email){
+    alert("Please enter both name and email.");
+    return;
+  }
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("homePage").style.display="flex";
+  // Default to About visible
+  showSection('about', document.getElementById('tab-about'));
+}
+
+/* ---- NAV ---- */
+function showSection(id, el){
+  document.querySelectorAll(".section").forEach(s => s.style.display="none");
+  document.getElementById(id).style.display="block";
+  document.querySelectorAll(".nav a").forEach(a => a.classList.remove("active"));
+  if(el) el.classList.add("active");
+  // smooth scroll to top of content
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---- SEARCH ---- */
+function searchJob(){
+  const loc = document.getElementById("locationSelect").value;
+  const pos = document.getElementById("positionSelect").value;
+  const area = document.getElementById("searchResult");
+  const job = jobsData[loc].find(j => j.position === pos);
+  if(job){
+    area.className = "result success";
+    area.textContent = `Hooray! Your job "${pos}" is available in ${loc} with an expected salary of ${job.salary}.`;
+  }else{
+    area.className = "result warning";
+    area.textContent = "No exact match found. Try another combination.";
+  }
+  area.style.display = "block";
+}
+
+/* ---- APPLY ---- */
+function downloadApplication(){
+  const name = document.getElementById("applyName").value.trim();
+  const email = document.getElementById("applyEmail").value.trim();
+  const position = document.getElementById("applyPosition").value.trim();
+  const location = document.getElementById("applyLocation").value.trim();
+  const phone = document.getElementById("applyPhone").value.trim();
+
+  if(!name || !email || !position || !location || !phone){
+    alert("Please fill in all details before submitting.");
+    return;
+  }
+
+  const content =
+`Job Application (Demo)
+----------------------
+Name     : ${name}
+Email    : ${email}
+Position : ${position}
+Location : ${location}
+Phone    : ${phone}
+
+Status   : Submitted Successfully (Front-end demo)
+Timestamp: ${new Date().toLocaleString()}`;
+
+  const blob = new Blob([content], {type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${name.replace(/\\s+/g,'_')}_Application.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
